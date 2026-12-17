@@ -1,0 +1,40 @@
+# Build the article and publish it to GitHub Pages, the way a reader would:
+# clone the components at their pins, then build. No analysis runs here — the
+# article reads what the components committed.
+name: Deploy the article
+on:
+  push:
+    branches: [main]
+env:
+  # The site is served from /<repository>; set BASE_URL: '' for a custom domain.
+  BASE_URL: /${{ github.event.repository.name }}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: uv sync --frozen
+      # The handbook and the review repository are private: without access
+      # they are skipped with a warning, and the article does not need them.
+      - run: uv run invoke fetch
+      - run: uv run invoke run
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_build/html
+      - id: deployment
+        uses: actions/deploy-pages@v4

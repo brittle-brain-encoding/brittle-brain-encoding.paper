@@ -1,0 +1,10 @@
+_build/
+.venv/
+__pycache__/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Clones made by `invoke fetch` (see invoke.yaml): each is its own repository.
+/data/
+/handbook/
+/review/

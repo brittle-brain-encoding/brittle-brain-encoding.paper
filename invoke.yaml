@@ -1,0 +1,43 @@
+# invoke.yaml — the registry of the paper hub (see airoh.paper)
+
+# The article's pages (and the reader of the components' tables).
+paper_dir: paper
+
+# Where components are cloned: data/<name>.
+data_dir: data
+
+# How a component's own tasks are called, inside its folder.
+component_runner: uv run invoke
+
+# The handbook of the study: always part of a paper project. Cloned by
+# `invoke fetch`, never needed to build the article. A relative URL resolves against
+# this repository's origin, like a git submodule URL.
+handbook:
+  url: ../airoh-handbook.git
+  commit: a8a053185da8776dbd4223773ee738a227b80e2f
+  path: handbook
+
+# The private review repository (co-authors, emails, reviewer comments).
+# Optional, and never pinned: a collaborator without access gets a warning and
+# carries on. When it is cloned, `invoke verify` checks nothing of it leaked here.
+review:
+  url: ../airoh-paper-review.git
+  path: review
+
+# The components, in the order `invoke run --components all` runs them.
+# Each is cloned to data/<name> and checked out at `commit`. Use a URL the
+# hub's CI can clone (https for a public component).
+# `tasks: false` marks a plain data repository (cloned, never invoked).
+# `source: /path` symlinks an existing clone instead of cloning.
+components:
+  demo:
+    url: https://github.com/airoh-pipeline/airoh-project.git
+    commit: 34ca7ad9685f36b0181ddc5c29ddc312a12c542c
+
+# `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
+verify:
+  skip_checks: []
+  ignore_paths: []
+  # Addresses published on purpose (the corresponding author's, in myst.yml):
+  # the privacy check does not report them.
+  privacy_allow: []

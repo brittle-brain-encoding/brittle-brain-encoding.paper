@@ -1,0 +1,33 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+# A Jupyter Book 2 site, built by `invoke run` locally and by
+# .github/workflows/deploy.yml for GitHub Pages.
+version: 1
+project:
+  title: 'Title of the article'
+  # description: one sentence, by the author
+  # github: https://github.com/<org>/my-study.paper
+  authors:
+    # Never invented: filled in by the author (see the init-airoh-paper skill).
+    # The corresponding author also gets `corresponding: true` and `email:`.
+    - name: Author Name
+      affiliations: lab
+  affiliations:
+    - id: lab
+      institution: Institution
+  license: CC-BY-4.0
+  # BibTeX entries go in paper/references.bib; cite them with {cite:p}`key`.
+  bibliography:
+    - paper/references.bib
+  # Only the pages listed here are built: the clones under data/, handbook/
+  # and review/ are their own projects.
+  toc:
+    - file: paper/index.md
+    - file: paper/figure_demo.md
+    - file: paper/provenance.md
+  exclude:
+    - data/**
+    - handbook/**
+    - review/**
+site:
+  template: book-theme
+  title: Title of the article
