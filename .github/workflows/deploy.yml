@@ -5,6 +5,8 @@ name: Deploy the article
 on:
   push:
     branches: [main]
+  # Also from the Actions tab, or `gh workflow run deploy.yml`.
+  workflow_dispatch:
 env:
   # The site is served from /<repository>; set BASE_URL: '' for a custom domain.
   BASE_URL: /${{ github.event.repository.name }}
