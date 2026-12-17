@@ -1,15 +1,22 @@
-# airoh-paper
+# brittle-brain-encoding.paper
 
-The hub of a study: one article, built as a [Jupyter Book 2](https://jupyterbook.org) site and published to GitHub Pages by GitHub Actions, and every repository it depends on pinned to a commit. Part of the airoh family of templates:
+The hub of the **brittle-brain-encoding** study, whose article is *Training neural networks from scratch in a videogame leads to brittle brain encoding*. Made from the [`airoh-paper`](https://github.com/airoh-pipeline/airoh-paper) template: one article, built as a [Jupyter Book 2](https://jupyterbook.org) site and published to GitHub Pages by GitHub Actions, and every repository it depends on pinned to a commit. Part of the airoh family of templates:
 
 | Template | A project made from it | Visibility | Role |
 |---|---|---|---|
 | [`airoh-project`](https://github.com/airoh-pipeline/airoh-project) | `<study>.<analysis>` | project's choice | One analysis: heavy, hardened with containers and datalad |
-| `airoh-paper` (this one) | `<study>.paper` | public | The article: light, built by GitHub Actions from what the analyses committed |
+| `airoh-paper` (this repository) | `<study>.paper` | public | The article: light, built by GitHub Actions from what the analyses committed |
 | `airoh-handbook` | `<study>.handbook` | project's choice | Design, decisions, roadmap, log of runs |
 | `airoh-paper-review` | `<study>.paper.review` | **always private** | Co-authors, emails, reviewer feedback |
 
-To start a study from this template, ask Claude Code to run the `init-airoh-paper` skill (`.claude/skills/init-airoh-paper/`): it asks for the study's details, proposes the companion repositories, and creates nothing without your explicit yes. Each companion then sets itself up with its own init skill (`init-airoh-handbook`, `init-airoh-paper-review`), which the hub's skill follows in that companion's clone.
+The study's repositories, all in the [`brittle-brain-encoding`](https://github.com/brittle-brain-encoding) organization:
+
+| Repository | Visibility | Role |
+|---|---|---|
+| `brittle-brain-encoding.paper` (this one) | public | The article and the pins |
+| `brittle-brain-encoding.handbook` | private | Design, decisions, roadmap, log of runs |
+| `brittle-brain-encoding.paper.review` | private | Co-authors, emails, reviewer feedback |
+| `brittle-brain-encoding.encoding` | public | The analysis, pinned as the `encoding` component |
 
 ## Quick start
 
@@ -50,7 +57,7 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 ```
 
 - **The article computes nothing.** Every number is an `{eval}` expression and every figure is drawn from a table that a component committed. `paper/_results.py` is the only reader.
-- **Components are pinned in `invoke.yaml`**, not as git submodules. `invoke bump --components demo` moves a pin once the component's work is pushed.
+- **Components are pinned in `invoke.yaml`**, not as git submodules. `invoke bump --components encoding` moves a pin once the component's work is pushed.
 - **The heavy work, and its hardening, live in the components.** Containers and datalad make an analysis reproducible; the hub only clones each one at its pin and reads what it committed. The hub can be hardened the same way, with a container for its build.
 - **A component must commit the tables the article reads.** The published build fetches components and never runs them. `invoke verify` warns about an article that reads a file a component computed but did not commit.
 

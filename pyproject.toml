@@ -1,5 +1,5 @@
 [project]
-name = "my-study-paper"
+name = "brittle-brain-encoding-paper"
 version = "0.1.0"
 description = "The article of a study, with its components pinned"
 requires-python = ">=3.11"

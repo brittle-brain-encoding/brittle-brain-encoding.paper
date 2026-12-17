@@ -13,15 +13,15 @@ component_runner: uv run invoke
 # `invoke fetch`, never needed to build the article. A relative URL resolves against
 # this repository's origin, like a git submodule URL.
 handbook:
-  url: ../airoh-handbook.git
-  commit: a8a053185da8776dbd4223773ee738a227b80e2f
+  url: ../brittle-brain-encoding.handbook.git
+  commit: 48675df859a64e6b0d9a964767608b673e81410e
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).
 # Optional, and never pinned: a collaborator without access gets a warning and
 # carries on. When it is cloned, `invoke verify` checks nothing of it leaked here.
 review:
-  url: ../airoh-paper-review.git
+  url: ../brittle-brain-encoding.paper.review.git
   path: review
 
 # The components, in the order `invoke run --components all` runs them.
@@ -30,9 +30,9 @@ review:
 # `tasks: false` marks a plain data repository (cloned, never invoked).
 # `source: /path` symlinks an existing clone instead of cloning.
 components:
-  demo:
-    url: https://github.com/airoh-pipeline/airoh-project.git
-    commit: 34ca7ad9685f36b0181ddc5c29ddc312a12c542c
+  encoding:
+    url: https://github.com/brittle-brain-encoding/brittle-brain-encoding.encoding.git
+    commit: 9722bdfd5fcfd91d53989efc65fb2d7900f285ac
 
 # `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
 verify:
@@ -40,4 +40,5 @@ verify:
   ignore_paths: []
   # Addresses published on purpose (the corresponding author's, in myst.yml):
   # the privacy check does not report them.
-  privacy_allow: []
+  privacy_allow:
+    - francois.paugam@umontreal.ca

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repository is the hub of a study, made from the `airoh-paper` template: one article, a Jupyter Book 2 site published to GitHub Pages, and the pins of every repository it depends on. It is built on [`invoke`](https://www.pyinvoke.org/) and the `airoh` library (`airoh.paper`, `airoh.paper_checks`).
+This repository is the hub of the **brittle-brain-encoding** study (*Training neural networks from scratch in a videogame leads to brittle brain encoding*), made from the `airoh-paper` template: one article, a Jupyter Book 2 site published to GitHub Pages, and the pins of every repository it depends on. It is built on [`invoke`](https://www.pyinvoke.org/) and the `airoh` library (`airoh.paper`, `airoh.paper_checks`).
 
 ## Persona
 
@@ -17,10 +17,10 @@ uv sync
 uv run invoke fetch                       # clone handbook, review, components at their pins
 uv run invoke fetch --components all      # ... and run each component's own fetch
 uv run invoke run                         # build the article only
-uv run invoke run --components demo       # run that analysis first, then build
+uv run invoke run --components encoding   # run that analysis first, then build
 uv run invoke run --force --components all   # --force passed down; article build cleaned
 uv run invoke status                      # pins vs clones, unsaved work, pushed?
-uv run invoke bump --components demo      # move the pin to the clone's pushed HEAD
+uv run invoke bump --components encoding   # move the pin to the clone's pushed HEAD
 uv run invoke verify                      # run before committing
 uv run invoke clean                       # remove _build/ (add --components to clean analyses)
 uv run invoke clean-data                  # remove clones (refuses unsaved work)

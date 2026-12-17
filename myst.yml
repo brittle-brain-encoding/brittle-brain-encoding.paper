@@ -3,17 +3,37 @@
 # .github/workflows/deploy.yml for GitHub Pages.
 version: 1
 project:
-  title: 'Title of the article'
+  title: 'Training neural networks from scratch in a videogame leads to brittle brain encoding'
   # description: one sentence, by the author
-  # github: https://github.com/<org>/my-study.paper
+  github: https://github.com/brittle-brain-encoding/brittle-brain-encoding.paper
   authors:
     # Never invented: filled in by the author (see the init-airoh-paper skill).
     # The corresponding author also gets `corresponding: true` and `email:`.
-    - name: Author Name
-      affiliations: lab
+    - name: François Paugam
+      corresponding: true
+      email: francois.paugam@umontreal.ca
+      affiliations: [udem, criugm, mila]
+    - name: Basile Pinsard
+      affiliations: [criugm]
+    - name: Marie St-Laurent
+      affiliations: [criugm]
+    - name: Guillaume Lajoie
+      affiliations: [udem, mila]
+    - name: Lune Bellec
+      affiliations: [udem, criugm]
   affiliations:
-    - id: lab
-      institution: Institution
+    - id: udem
+      institution: Université de Montréal
+      city: Montréal
+      country: Canada
+    - id: criugm
+      institution: Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal
+      city: Montréal
+      country: Canada
+    - id: mila
+      institution: Mila - Institut Québécois d'Intelligence Artificielle
+      city: Montréal
+      country: Canada
   license: CC-BY-4.0
   # BibTeX entries go in paper/references.bib; cite them with {cite:p}`key`.
   bibliography:
@@ -22,7 +42,6 @@ project:
   # and review/ are their own projects.
   toc:
     - file: paper/index.md
-    - file: paper/figure_demo.md
     - file: paper/provenance.md
   exclude:
     - data/**
@@ -30,4 +49,4 @@ project:
     - review/**
 site:
   template: book-theme
-  title: Title of the article
+  title: Training neural networks from scratch in a videogame leads to brittle brain encoding

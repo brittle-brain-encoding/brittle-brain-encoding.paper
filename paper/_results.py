@@ -40,15 +40,9 @@ class Results:
     """The quantities the article quotes, as attributes and small methods."""
 
     def __init__(self):
-        self.simulation = read_table("demo", "output_data/simulation_output.csv")
-
-    @property
-    def n_values(self):
-        return len(self.simulation)
-
-    @property
-    def mean_value(self):
-        return f"{self.simulation['value'].mean():.3f}"
+        # One table per attribute, for example:
+        # self.scores = read_table("encoding", "output_data/scores.csv")
+        pass
 
 
 def components():
