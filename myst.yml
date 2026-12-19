@@ -42,6 +42,7 @@ project:
   # and review/ are their own projects.
   toc:
     - file: paper/index.md
+    - file: paper/supplementary.md
     - file: paper/provenance.md
   exclude:
     - data/**
