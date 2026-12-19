@@ -1,4 +1,5 @@
 ---
+short_title: Brittle brain encoding
 # The authors appear on this title page only. Never invented: filled in by the author.
 # The corresponding author also gets `corresponding: true` and `email:`.
 authors:

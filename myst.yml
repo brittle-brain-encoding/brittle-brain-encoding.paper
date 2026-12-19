@@ -3,7 +3,8 @@
 # .github/workflows/deploy.yml for GitHub Pages.
 version: 1
 project:
-  title: 'Training neural networks from scratch in a videogame leads to brittle brain encoding'
+  # The short title; the full title is the H1 of paper/index.md.
+  title: Brittle brain encoding
   # description: one sentence, by the author
   github: https://github.com/brittle-brain-encoding/brittle-brain-encoding.paper
   license: CC-BY-4.0
@@ -40,4 +41,4 @@ site:
   template: book-theme
   options:
     style: site.css
-  title: Training neural networks from scratch in a videogame leads to brittle brain encoding
+  title: Brittle brain encoding
