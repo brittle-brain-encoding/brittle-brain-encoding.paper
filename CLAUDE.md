@@ -32,8 +32,10 @@ uv run invoke run-smoke                   # fetch everything, run every componen
 ## Layout
 
 ```
-myst.yml            the site: metadata, authors, licence, table of contents (only listed pages build)
-paper/              the article's pages (MyST Markdown; each executable page declares its kernel)
+myst.yml            the site: metadata, licence, numbering, table of contents (only listed pages build)
+paper/index.md      the title page: full title as its H1, authors and affiliations in its front matter
+paper/              one page per section, each opened by an H1 (MyST Markdown; each executable page declares its kernel); the abstract is the `part: abstract` block of intro.md
+paper/references.md   the single References page: `{all-references}` (references.mjs) cites every key of paper/*.md; site.css hides the per-page lists
 paper/_results.py   thin reader of the components' committed tables
 paper/references.bib  bibliography
 invoke.yaml         the registry: paper_dir, data_dir, handbook, review, components (url + commit)

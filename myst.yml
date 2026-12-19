@@ -6,46 +6,31 @@ project:
   title: 'Training neural networks from scratch in a videogame leads to brittle brain encoding'
   # description: one sentence, by the author
   github: https://github.com/brittle-brain-encoding/brittle-brain-encoding.paper
-  authors:
-    # Never invented: filled in by the author (see the init-airoh-paper skill).
-    # The corresponding author also gets `corresponding: true` and `email:`.
-    - name: François Paugam
-      corresponding: true
-      email: francois.paugam@umontreal.ca
-      affiliations: [udem, criugm, mila]
-    - name: Basile Pinsard
-      affiliations: [criugm]
-    - name: Marie St-Laurent
-      affiliations: [criugm]
-    - name: Guillaume Lajoie
-      affiliations: [udem, mila]
-    - name: Lune Bellec
-      affiliations: [udem, criugm]
-  affiliations:
-    - id: udem
-      institution: Université de Montréal
-      city: Montréal
-      country: Canada
-    - id: criugm
-      institution: Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal
-      city: Montréal
-      country: Canada
-    - id: mila
-      institution: Mila - Institut Québécois d'Intelligence Artificielle
-      city: Montréal
-      country: Canada
   license: CC-BY-4.0
   # BibTeX entries go in paper/references.bib; cite them with {cite:p}`key`.
   bibliography:
     - paper/references.bib
+  # `{all-references}` gathers every citation of paper/*.md on the References page.
+  plugins:
+    - references.mjs
+  # Figures and tables are numbered across the pages, as one article.
+  numbering:
+    figure:
+      continue: true
+    table:
+      continue: true
   # Only the pages listed here are built: the clones under data/, handbook/
   # and review/ are their own projects.
+  # paper/index.md is the title page (title, authors); each section is its own page.
   toc:
     - file: paper/index.md
+    - file: paper/intro.md
     - file: paper/methods.md
     - file: paper/results.md
     - file: paper/discussion.md
+    - file: paper/conclusion.md
     - file: paper/supplementary.md
+    - file: paper/references.md
     - file: paper/provenance.md
   exclude:
     - data/**
@@ -53,4 +38,6 @@ project:
     - review/**
 site:
   template: book-theme
+  options:
+    style: site.css
   title: Training neural networks from scratch in a videogame leads to brittle brain encoding

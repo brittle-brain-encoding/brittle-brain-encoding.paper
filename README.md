@@ -48,8 +48,10 @@ uv run jupyter book start   # live preview at http://localhost:3000
 ## How the pieces fit
 
 ```
-myst.yml                       the site: metadata, authors, table of contents
-paper/                         the article's pages; paper/_results.py reads committed tables
+myst.yml                       the site: metadata, numbering, table of contents
+paper/index.md                 the title page: title, authors, affiliations
+paper/                         one page per section; paper/_results.py reads committed tables
+references.mjs  site.css       one References page for the whole article
 paper/references.bib           bibliography
 invoke.yaml                    the registry: each component's url and pinned commit
 .github/workflows/deploy.yml   fetch at the pins, build, publish to GitHub Pages
